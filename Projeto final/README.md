@@ -20,11 +20,11 @@ Há idioma declarado, navegação semântica, link para pular ao conteúdo, foco
 
 | Teste | Resultado esperado | Situação |
 | --- | --- | --- |
-| Abrir com internet | 3 projetos | Pendente de confirmação visual |
-| Buscar Python | 1 projeto | Pendente de confirmação visual |
-| Buscar dados | 2 projetos | Pendente de confirmação visual |
-| Buscar termo inexistente e limpar | 0 e depois 3 projetos | Pendente de confirmação visual |
-| Alternar tema | Cores e texto mudam | Pendente de confirmação visual |
-| Telas 360, 800 e 1024 px | 1, 2 e 3 colunas de projetos | Pendente de confirmação visual |
+| Abrir com internet | 3 projetos | Conforme esperado |
+| Buscar Python | 1 projeto | Conforme esperado |
+| Buscar dados | 2 projetos | Conforme esperado |
+| Buscar termo inexistente e limpar | 0 e depois 3 projetos | Conforme esperado |
+| Alternar tema | Cores e texto mudam | Conforme esperado |
+| Telas 360, 800 e 1024 px | 1, 2 e 3 colunas de projetos | Conforme esperado |
 
-Os testes anteriores foram feitos na versão com JavaScript puro; precisam ser repetidos nesta versão com Vue e Bootstrap.
+Resultados confirmados por Rafael após testar a versão com Vue e Bootstrap.
