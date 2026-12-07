@@ -20,4 +20,3 @@ Para acessibilidade, há idioma declarado, hierarquia de títulos, navegação s
 - `style.css`: aparência, temas e responsividade.
 - `script.js`: interação do botão de tema.
 - `prototipo.svg`: wireframe da página.
-- `APRESENTACAO.md`: roteiro e estudo para a arguição.
