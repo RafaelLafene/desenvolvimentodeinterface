@@ -18,5 +18,23 @@ Para acessibilidade, há idioma declarado, hierarquia de títulos, navegação s
 
 - `index.html`: conteúdo e estrutura.
 - `style.css`: aparência, temas e responsividade.
-- `script.js`: interação do botão de tema.
+- `script.js`: botão de tema e busca de projetos.
 - `prototipo.svg`: wireframe da página.
+
+## Busca e responsividade
+
+A busca filtra os cartões pelo texto do projeto, sem diferenciar maiúsculas ou acentos. O evento `input` chama uma função que altera `hidden` e atualiza a contagem com `textContent`. A grade mostra uma coluna até 760 px, duas entre 761 e 991 px e três a partir de 992 px; a formação mantém duas colunas em telas maiores.
+
+## Testes a realizar
+
+| Ação | Resultado esperado | Resultado observado |
+| --- | --- | --- |
+| Abrir a página | 3 projetos | Pendente de confirmação no navegador |
+| Buscar Python | 1 projeto | Pendente de confirmação no navegador |
+| Buscar dados | 2 projetos | Pendente de confirmação no navegador |
+| Buscar termo inexistente | 0 projetos | Pendente de confirmação no navegador |
+| Limpar a busca | 3 projetos | Pendente de confirmação no navegador |
+| Alternar tema | Cores e texto do botão mudam | Pendente de confirmação após atualização |
+| Ver em 360, 800 e 1024 px | 1, 2 e 3 colunas de projetos, respectivamente | Pendente de confirmação visual |
+
+Depois de testar, registre os resultados observados e acrescente uma captura da tela estreita se desejar documentar a responsividade.
