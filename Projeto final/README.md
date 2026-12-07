@@ -1,40 +1,30 @@
 # Portfólio de Rafael Lafene
 
-Projeto para a disciplina de Desenvolvimento de Interfaces. Apresenta formação, experiências, projetos, competências e contato em uma página navegável.
+Projeto para Desenvolvimento de Interfaces: portfólio com formação, experiências, projetos e contato.
 
-## Como abrir
+## Como executar
 
-Mantenha os arquivos juntos e abra `index.html` no navegador. O botão no menu alterna entre temas claro e escuro; não depende de internet. Links externos precisam de conexão.
+Mantenha os arquivos juntos e abra `index.html` no navegador com acesso à internet. Bootstrap e Vue são carregados por CDN; sem eles a grade e a busca não funcionarão como esperado. Os links externos também exigem conexão.
 
-## Etapas e decisões
+## Desenvolvimento e decisões
 
-O projeto parte do portfólio existente de Rafael. O arquivo `prototipo.svg` é um **wireframe reconstruído para esta versão**, feito para planejar e documentar a organização; não é evidência de um protótipo feito antes do site original. A interface foi desenvolvida com HTML semântico, CSS e JavaScript separados.
+O site parte do portfólio anterior. `prototipo.svg` é um wireframe reconstruído para documentar esta versão, não um protótipo original anterior ao primeiro site. A página usa HTML semântico, CSS próprio, Bootstrap, JavaScript e Vue.
 
-O menu e os links internos facilitam a navegação; cartões agrupam projetos e formação. O verde destaca ações, enquanto títulos e espaçamento organizam a leitura. Grid distribui os cartões; uma media query os empilha em telas menores. O botão de tema usa um evento de clique e altera uma classe no DOM, atualizando também seu texto e estado acessível.
+Na seção de projetos, a grade do Bootstrap usa `row`, `row-cols-1`, `row-cols-md-2`, `row-cols-lg-3` e `g-3`, com uma coluna abaixo de 768 px, duas a partir de 768 px e três a partir de 992 px. O CSS próprio mantém a identidade visual e adapta outras partes da página.
 
-Para acessibilidade, há idioma declarado, hierarquia de títulos, navegação semântica, link para pular ao conteúdo, foco visível e respeito à preferência de movimento reduzido. É recomendável testar com teclado, leitor de tela e diferentes tamanhos de tela; esses recursos não garantem acessibilidade completa.
+O Vue associa o campo de busca ao estado com `v-model`; uma propriedade computada filtra os objetos de projetos por título, tecnologia e descrição, sem diferenciar maiúsculas ou acentos. `v-for` cria os cartões e a contagem usa o tamanho da lista filtrada. O botão de tema continua usando JavaScript puro, evento de clique e alteração direta do DOM.
 
-## Arquivos
+Há idioma declarado, navegação semântica, link para pular ao conteúdo, foco visível e respeito à preferência de movimento reduzido. São recomendados testes com teclado, leitor de tela e contraste.
 
-- `index.html`: conteúdo e estrutura.
-- `style.css`: aparência, temas e responsividade.
-- `script.js`: botão de tema e busca de projetos.
-- `prototipo.svg`: wireframe da página.
+## Testes desta versão
 
-## Busca e responsividade
-
-A busca filtra os cartões pelo texto do projeto, sem diferenciar maiúsculas ou acentos. O evento `input` chama uma função que altera `hidden` e atualiza a contagem com `textContent`. A grade mostra uma coluna até 760 px, duas entre 761 e 991 px e três a partir de 992 px; a formação mantém duas colunas em telas maiores.
-
-## Testes realizados
-
-| Ação | Resultado esperado | Resultado observado |
+| Teste | Resultado esperado | Situação |
 | --- | --- | --- |
-| Abrir a página | 3 projetos | Conforme esperado |
-| Buscar Python | 1 projeto | Conforme esperado |
-| Buscar dados | 2 projetos | Conforme esperado |
-| Buscar termo inexistente | 0 projetos | Conforme esperado |
-| Limpar a busca | 3 projetos | Conforme esperado |
-| Alternar tema | Cores e texto do botão mudam | Conforme esperado |
-| Ver em 360, 800 e 1024 px | 1, 2 e 3 colunas de projetos, respectivamente | Conforme esperado |
+| Abrir com internet | 3 projetos | Pendente de confirmação visual |
+| Buscar Python | 1 projeto | Pendente de confirmação visual |
+| Buscar dados | 2 projetos | Pendente de confirmação visual |
+| Buscar termo inexistente e limpar | 0 e depois 3 projetos | Pendente de confirmação visual |
+| Alternar tema | Cores e texto mudam | Pendente de confirmação visual |
+| Telas 360, 800 e 1024 px | 1, 2 e 3 colunas de projetos | Pendente de confirmação visual |
 
-Resultados confirmados por Rafael após testar o site. Uma captura em tela estreita pode ser acrescentada para ilustrar a responsividade.
+Os testes anteriores foram feitos na versão com JavaScript puro; precisam ser repetidos nesta versão com Vue e Bootstrap.
