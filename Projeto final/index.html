@@ -1,8 +1,246 @@
+
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfólio de Rafael Lafene, estudante de Análise e Desenvolvimento de Sistemas."><title>Rafael Lafene | Portfólio</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"><link rel="stylesheet" href="style.css"><script src="https://unpkg.com/vue@3/dist/vue.global.prod.js" defer></script><script src="script.js" defer></script></head>
-<body><a class="skip" href="#conteudo">Pular para o conteúdo</a><header><nav class="container menu" aria-label="Navegação principal"><a class="marca" href="#inicio">rafael<span>.</span>lafene</a><div class="links"><a href="#experiencia">Experiência</a><a href="#projetos">Projetos</a><a href="#formacao">Formação</a><a href="#contato">Contato</a><button id="tema" type="button" aria-pressed="false">Ativar tema claro</button></div></nav></header>
-<main id="conteudo"><section class="hero container" id="inicio"><p class="selo">BRASÍLIA, DF · PORTFÓLIO PESSOAL</p><h1>Rafael <em>Lafene.</em></h1><p class="introducao">Tecnologia, dados e processos para construir soluções.</p><p>Estudante de Análise e Desenvolvimento de Sistemas, com formação em Ciências Contábeis. Desenvolvo projetos com Python, SQL e tecnologias web, unindo organização, dados e automação.</p><div class="acoes"><a class="botao primario" href="#projetos">Conheça meus projetos</a><a class="botao" href="https://www.linkedin.com/in/rafael-lafene-32087030a" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></section>
-<section id="experiencia" class="secao"><div class="container"><p class="selo">TRAJETÓRIA</p><h2>Vivência que conecta processos e tecnologia.</h2><div class="lista"><article><p class="meta">ATUAL · ENGECONSULT</p><h3>Estagiário</h3><p>Organização de documentos, automação de processos e análise de dados para apoiar rotinas mais eficientes.</p></article><article><p class="meta">2023–2024 · UNICEUB</p><h3>Estágio supervisionado</h3><p>Experiência em rotinas administrativas e contábeis, organização de informações e apoio à tomada de decisão.</p></article><article><p class="meta">PROJETOS ACADÊMICOS</p><h3>Consultoria</h3><p>Participação em diagnóstico e organização de processos para Kamaleão Color e Abrigo Flora e Fauna.</p></article></div></div></section>
-<section id="projetos" class="secao"><div class="container"><p class="selo">NA PRÁTICA</p><h2>Aprendizado em código.</h2><div class="busca-projetos"><label for="busca">Buscar projetos</label><input id="busca" v-model="busca" type="search" placeholder="Ex.: Python ou dados" aria-describedby="resultado-busca"><p id="resultado-busca" role="status" aria-live="polite">{{ projetosVisiveis.length }} {{ projetosVisiveis.length === 1 ? 'projeto encontrado.' : 'projetos encontrados.' }}</p></div><div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3" id="lista-projetos"><div class="col" v-for="projeto in projetosVisiveis" :key="projeto.id"><article class="h-100"><p class="meta">{{ projeto.tecnologia }}</p><h3>{{ projeto.titulo }}</h3><p>{{ projeto.descricao }}</p><a :href="projeto.link">Ver repositório</a></article></div></div></div></section>
-<section id="formacao" class="secao"><div class="container"><p class="selo">FORMAÇÃO E COMPETÊNCIAS</p><h2>Base analítica, olhar digital.</h2><div class="cards duas"><article><p class="meta">EM CURSO · UNICEUB</p><h3>Análise e Desenvolvimento de Sistemas</h3><p>Formação em soluções, dados e desenvolvimento de software.</p></article><article><p class="meta">CONCLUÍDO · UNICEUB</p><h3>Ciências Contábeis</h3><p>Repertório em análise, controle e organização de informações.</p></article></div><p class="competencias">Python · SQL · HTML · CSS · JavaScript em desenvolvimento · Excel · Inglês · Automação de processos · Análise de dados</p></div></section>
-<section id="contato" class="secao contato"><div class="container"><p class="selo">CONTATO</p><h2>Vamos conversar.</h2><p>Entre em contato ou conheça mais do meu trabalho.</p><div class="acoes"><a class="botao primario" href="mailto:rafaslafene@gmail.com">Enviar e-mail</a><a class="botao" href="tel:+5561996087928">Ligar</a><a class="botao" href="https://github.com/RafaelLafene">GitHub</a></div></div></section></main><footer><div class="container">© 2026 Rafael Lafene · Portfólio pessoal</div></footer></body></html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Portfólio de Rafael Lafene, estudante de Análise e Desenvolvimento de Sistemas.">
+
+    <title>Rafael Lafene | Portfólio</title>
+
+    <!-- Bootstrap e CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Vue.js e JavaScript -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Acessibilidade -->
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- Cabeçalho e menu de navegação -->
+    <header>
+        <nav class="container menu" aria-label="Navegação principal">
+
+            <a class="marca" href="#inicio">rafael<span>.</span>lafene</a>
+
+            <div class="links">
+                <a href="#experiencia">Experiência</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#formacao">Formação</a>
+                <a href="#contato">Contato</a>
+
+                <button id="tema" type="button" aria-pressed="false">
+                    Ativar tema claro
+                </button>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main id="conteudo">
+
+        <!-- Seção inicial -->
+        <section class="hero container" id="inicio">
+
+            <p class="selo">BRASÍLIA, DF · PORTFÓLIO PESSOAL</p>
+
+            <h1>Rafael <em>Lafene.</em></h1>
+
+            <p class="introducao">
+                Tecnologia, dados e processos para construir soluções.
+            </p>
+
+            <p>
+                Estudante de Análise e Desenvolvimento de Sistemas, com formação
+                em Ciências Contábeis. Desenvolvo projetos com Python, SQL e
+                tecnologias web, unindo organização, dados e automação.
+            </p>
+
+            <div class="acoes">
+                <a class="botao primario" href="#projetos">
+                    Conheça meus projetos
+                </a>
+
+                <a class="botao"
+                   href="https://www.linkedin.com/in/rafael-lafene-32087030a"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    LinkedIn
+                </a>
+            </div>
+
+        </section>
+
+        <!-- Seção de experiência profissional -->
+        <section id="experiencia" class="secao">
+            <div class="container">
+
+                <p class="selo">TRAJETÓRIA</p>
+                <h2>Vivência que conecta processos e tecnologia.</h2>
+
+                <div class="lista">
+
+                    <article>
+                        <p class="meta">ATUAL · ENGECONSULT</p>
+                        <h3>Estagiário</h3>
+                        <p>
+                            Organização de documentos, automação de processos e
+                            análise de dados para apoiar rotinas mais eficientes.
+                        </p>
+                    </article>
+
+                    <article>
+                        <p class="meta">2023–2024 · UNICEUB</p>
+                        <h3>Estágio supervisionado</h3>
+                        <p>
+                            Experiência em rotinas administrativas e contábeis,
+                            organização de informações e apoio à tomada de decisão.
+                        </p>
+                    </article>
+
+                    <article>
+                        <p class="meta">PROJETOS ACADÊMICOS</p>
+                        <h3>Consultoria</h3>
+                        <p>
+                            Participação em diagnóstico e organização de processos
+                            para Kamaleão Color e Abrigo Flora e Fauna.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de projetos com Vue.js -->
+        <section id="projetos" class="secao">
+            <div class="container">
+
+                <p class="selo">NA PRÁTICA</p>
+                <h2>Aprendizado em código.</h2>
+
+                <!-- Campo de pesquisa -->
+                <div class="busca-projetos">
+
+                    <label for="busca">Buscar projetos</label>
+
+                    <input id="busca"
+                           v-model="busca"
+                           type="search"
+                           placeholder="Ex.: Python ou dados"
+                           aria-describedby="resultado-busca">
+
+                    <!-- Contador de resultados -->
+                    <p id="resultado-busca" role="status" aria-live="polite">
+                        {{ projetosVisiveis.length }}
+                        {{ projetosVisiveis.length === 1 ? 'projeto encontrado.' : 'projetos encontrados.' }}
+                    </p>
+
+                </div>
+
+                <!-- Cards de projetos com Bootstrap e Vue.js -->
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3"
+                     id="lista-projetos">
+
+                    <div class="col"
+                         v-for="projeto in projetosVisiveis"
+                         :key="projeto.id">
+
+                        <article class="h-100">
+                            <p class="meta">{{ projeto.tecnologia }}</p>
+
+                            <h3>{{ projeto.titulo }}</h3>
+
+                            <p>{{ projeto.descricao }}</p>
+
+                            <a :href="projeto.link">Ver repositório</a>
+                        </article>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de formação acadêmica e competências -->
+        <section id="formacao" class="secao">
+            <div class="container">
+
+                <p class="selo">FORMAÇÃO E COMPETÊNCIAS</p>
+                <h2>Base analítica, olhar digital.</h2>
+
+                <div class="cards duas">
+
+                    <article>
+                        <p class="meta">EM CURSO · UNICEUB</p>
+                        <h3>Análise e Desenvolvimento de Sistemas</h3>
+                        <p>
+                            Formação em soluções, dados e desenvolvimento
+                            de software.
+                        </p>
+                    </article>
+
+                    <article>
+                        <p class="meta">CONCLUÍDO · UNICEUB</p>
+                        <h3>Ciências Contábeis</h3>
+                        <p>
+                            Repertório em análise, controle e organização
+                            de informações.
+                        </p>
+                    </article>
+
+                </div>
+
+                <p class="competencias">
+                    Python · SQL · HTML · CSS · JavaScript em desenvolvimento ·
+                    Excel · Inglês · Automação de processos · Análise de dados
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Seção de contato -->
+        <section id="contato" class="secao contato">
+            <div class="container">
+
+                <p class="selo">CONTATO</p>
+                <h2>Vamos conversar.</h2>
+
+                <p>Entre em contato ou conheça mais do meu trabalho.</p>
+
+                <div class="acoes">
+
+                    <a class="botao primario" href="mailto:rafaslafene@gmail.com">
+                        Enviar e-mail
+                    </a>
+
+                    <a class="botao" href="tel:+5561996087928">
+                        Ligar
+                    </a>
+
+                    <a class="botao" href="https://github.com/RafaelLafene">
+                        GitHub
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            © 2026 Rafael Lafene · Portfólio pessoal
+        </div>
+    </footer>
+
+</body>
+
+</html>
